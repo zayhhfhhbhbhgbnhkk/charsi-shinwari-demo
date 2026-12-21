@@ -53,7 +53,7 @@ video{width:100%;border-radius:14px}
 
 <div id="login">
   <div class="logo">CHARSI SHINWARI</div>
-  <div class="sub">Admin Panel — PIN likhein</div>
+  <div class="sub">Admin Panel — Enter PIN</div>
   <div class="form" style="margin-top:22px">
     <input id="pin" type="password" inputmode="numeric" placeholder="PIN" style="text-align:center;font-size:22px;letter-spacing:6px">
     <button class="btn gold" style="width:100%;padding:15px" onclick="doLogin()">Login</button>
@@ -68,8 +68,8 @@ video{width:100%;border-radius:14px}
   <!-- DASHBOARD -->
   <div id="page-dash" class="page on">
     <div class="stats">
-      <div class="stat"><b id="stToday">0</b><span>Aaj ke Orders</span></div>
-      <div class="stat"><b id="stSale">Rs 0</b><span>Aaj ki Sale</span></div>
+      <div class="stat"><b id="stToday">0</b><span>Today's Orders</span></div>
+      <div class="stat"><b id="stSale">Rs 0</b><span>Today's Sale</span></div>
       <div class="stat"><b id="stPending">0</b><span>Pending Orders</span></div>
       <div class="stat"><b id="stDishes">0</b><span>Total Dishes</span></div>
     </div>
@@ -79,116 +79,116 @@ video{width:100%;border-radius:14px}
 
   <!-- ORDERS -->
   <div id="page-orders" class="page">
-    <div class="sec"><h2>Orders</h2><p>Har order yahan aata hai, WhatsApp par bhi jata hai</p></div>
+    <div class="sec"><h2>Orders</h2><p>Every order appears here and also goes to WhatsApp</p></div>
     <div class="filters" id="orderFilters"></div>
     <div id="ordersList"></div>
   </div>
 
   <!-- ADD PRODUCT -->
   <div id="page-add" class="page">
-    <div class="sec"><h2>Nayi Dish Add Karein</h2><p>Photo gallery se lagayein, naam, category aur price likhein</p></div>
+    <div class="sec"><h2>Add New Dish</h2><p>Add a photo from gallery, name, category and price</p></div>
     <div class="form">
-      <label>Dish ki photo (gallery se)</label>
+      <label>Dish photo (from gallery)</label>
       <input type="file" id="newImgFile" accept="image/*">
-      <label>Dish ka naam</label><input id="newName" placeholder="e.g. Chicken Malai Boti">
+      <label>Dish name</label><input id="newName" placeholder="e.g. Chicken Malai Boti">
       <label>Category</label><select id="newCat"></select>
       <label>Full price (Rs)</label><input id="newFull" type="number" placeholder="1200">
-      <label>Half price (Rs) — na ho to khaali chhorein</label><input id="newHalf" type="number" placeholder="">
-      <label>Chhoti detail</label><input id="newDesc" placeholder="e.g. 6 pcs, malai wala">
-      <button class="btn gold" style="width:100%;padding:15px" onclick="addDish()">Dish Add Karein</button>
+      <label>Half price (Rs) — leave empty if none</label><input id="newHalf" type="number" placeholder="">
+      <label>Short description</label><input id="newDesc" placeholder="e.g. 6 pcs, creamy">
+      <button class="btn gold" style="width:100%;padding:15px" onclick="addDish()">Add Dish</button>
     </div>
   </div>
 
   <!-- PRODUCTS LIST -->
   <div id="page-menu" class="page">
-    <div class="sec"><h2>Saari Dishes</h2><p>Price badlein, dish on/off karein, delete karein</p></div>
+    <div class="sec"><h2>All Dishes</h2><p>Change price, switch dish on/off, delete</p></div>
     <div id="menuList"></div>
   </div>
 
   <!-- CATEGORIES -->
   <div id="page-cats" class="page">
-    <div class="sec"><h2>Category Buttons</h2><p>Ye gol button user panel par dikhte hain — Karahi, BBQ, Rice, Chai waghera. Apni marzi se add, edit, delete karein</p></div>
+    <div class="sec"><h2>Category Buttons</h2><p>These round buttons appear on the user panel — Karahi, BBQ, Rice, Drinks and more. Add, edit or delete as you like</p></div>
     <div class="form">
-      <label>Nayi category ka naam</label><input id="catName" placeholder="e.g. Chai">
-      <label>Category ki photo (gallery se, optional)</label>
+      <label>New category name</label><input id="catName" placeholder="e.g. Drinks">
+      <label>Category photo (from gallery, optional)</label>
       <input type="file" id="catImgFile" accept="image/*">
-      <button class="btn gold" style="width:100%;padding:14px" onclick="addCategory()">Category Add Karein</button>
+      <button class="btn gold" style="width:100%;padding:14px" onclick="addCategory()">Add Category</button>
     </div>
     <div id="catList"></div>
   </div>
 
   <!-- BANNER -->
   <div id="page-banner" class="page">
-    <div class="sec"><h2>Banner</h2><p>User panel ke sab se upar wali bari photo aur text</p></div>
+    <div class="sec"><h2>Banner</h2><p>The big photo and text at the top of the user panel</p></div>
     <div class="form">
       <img class="thumb" id="bannerPreview" src="banner.webp">
-      <label style="display:block;margin-top:12px">Nayi banner photo (gallery se)</label>
+      <label style="display:block;margin-top:12px">New banner photo (from gallery)</label>
       <input type="file" id="bannerFile" accept="image/*">
-      <label>Banner par likha text</label><input id="setBannerText">
-      <label>Upar wali patti ka text (announcement)</label><input id="setAnnounce" placeholder="Free Home Delivery — Separate Family Hall">
-      <label>Deals section ka title</label><input id="setDealTitle" placeholder="Family Deals">
-      <label>Family Hall section ka text</label><textarea id="setFamilyText" rows="2"></textarea>
-      <button class="btn gold" style="width:100%;padding:15px" onclick="saveBanner()">Banner + Home Sections Save Karein</button>
+      <label>Banner text</label><input id="setBannerText">
+      <label>Announcement strip text</label><input id="setAnnounce" placeholder="Free Home Delivery — Separate Family Hall">
+      <label>Deals section title</label><input id="setDealTitle" placeholder="Family Deals">
+      <label>Family Hall section text</label><textarea id="setFamilyText" rows="2"></textarea>
+      <button class="btn gold" style="width:100%;padding:15px" onclick="saveBanner()">Save Banner + Home Sections</button>
     </div>
   </div>
 
   <!-- WHATSAPP & CONTACT -->
   <div id="page-contact" class="page">
-    <div class="sec"><h2>WhatsApp &amp; Contact</h2><p>Order kis WhatsApp par jayega, call number, social links</p></div>
+    <div class="sec"><h2>WhatsApp &amp; Contact</h2><p>Which WhatsApp receives orders, call number, social links</p></div>
     <div class="form">
-      <label>Order wala WhatsApp number (92 ke saath)</label><input id="setOrderWA" placeholder="923004960341">
-      <label>Call number (customer call karega)</label><input id="setCall" placeholder="03004960341">
+      <label>Order WhatsApp number (with 92)</label><input id="setOrderWA" placeholder="923004960341">
+      <label>Call number (customers will call)</label><input id="setCall" placeholder="03004960341">
       <label>Delivery number</label><input id="setDeliveryNo" placeholder="03144901007">
       <label>Facebook link</label><input id="setFB">
       <label>Instagram link</label><input id="setIG">
       <label>TikTok link</label><input id="setTT">
-      <button class="btn gold" style="width:100%;padding:15px" onclick="saveContact()">Contact Save Karein</button>
+      <button class="btn gold" style="width:100%;padding:15px" onclick="saveContact()">Save Contact</button>
     </div>
   </div>
 
   <!-- LOCATION -->
   <div id="page-location" class="page">
-    <div class="sec"><h2>Restaurant ki Location</h2><p>Map, address aur directions — yahan se change karein</p></div>
+    <div class="sec"><h2>Restaurant Location</h2><p>Change map, address and directions here</p></div>
     <div class="form">
-      <label>Address (jo user ko dikhega)</label><textarea id="setAddress" rows="2"></textarea>
-      <label>Google Map par jagah ka naam / search</label><input id="setMapQuery" placeholder="Charsi Shinwari Tikka BBQ Sargodha">
-      <label>Directions wala link (optional)</label><input id="setMapLink" placeholder="https://www.google.com/maps/...">
-      <button class="btn" style="width:100%;margin-bottom:10px" onclick="useMyLocation()">Meri Mojooda Location Lagao (shop par khade ho kar)</button>
+      <label>Address (shown to users)</label><textarea id="setAddress" rows="2"></textarea>
+      <label>Google Map place name / search</label><input id="setMapQuery" placeholder="Charsi Shinwari Tikka BBQ Sargodha">
+      <label>Directions link (optional)</label><input id="setMapLink" placeholder="https://www.google.com/maps/...">
+      <button class="btn" style="width:100%;margin-bottom:10px" onclick="useMyLocation()">Use My Current Location (stand at the shop)</button>
       <div class="meta" id="locMsg" style="margin-bottom:10px"></div>
-      <button class="btn gold" style="width:100%;padding:15px" onclick="saveLocation()">Location Save Karein</button>
+      <button class="btn gold" style="width:100%;padding:15px" onclick="saveLocation()">Save Location</button>
     </div>
   </div>
 
   <!-- VIDEOS -->
   <div id="page-videos" class="page">
-    <div class="sec"><h2>Kitchen Videos</h2><p>Gallery se video lagayein, jitni marzi. Hide, delete, title edit sab yahan se</p></div>
+    <div class="sec"><h2>Kitchen Videos</h2><p>Add videos from gallery, as many as you like. Hide, delete and edit titles here</p></div>
     <div class="form">
-      <label>Video ka title</label><input id="vidTitle" placeholder="e.g. Shinwari Karahi ban rahi hai">
-      <label>Detail</label><input id="vidDesc" placeholder="Chhoti si detail">
-      <label>Video (gallery se)</label><input type="file" id="vidFile" accept="video/*">
+      <label>Video title</label><input id="vidTitle" placeholder="e.g. Shinwari Karahi being prepared">
+      <label>Description</label><input id="vidDesc" placeholder="Short description">
+      <label>Video (from gallery)</label><input type="file" id="vidFile" accept="video/*">
       <label>Thumbnail photo (optional)</label><input type="file" id="vidThumbFile" accept="image/*">
-      <button class="btn gold" style="width:100%;padding:14px" onclick="addVideo()">Video Lagayein</button>
+      <button class="btn gold" style="width:100%;padding:14px" onclick="addVideo()">Add Video</button>
     </div>
     <div id="videoList"></div>
   </div>
 
   <!-- SETTINGS -->
   <div id="page-settings" class="page">
-    <div class="sec"><h2>Settings</h2><p>Timing, delivery charges, rating, PIN</p></div>
+    <div class="sec"><h2>Settings</h2><p>Timings, delivery charges, rating, PIN</p></div>
     <div class="form">
-      <label>Khulne ka time</label><input id="setHours" placeholder="11 AM – 1:30 AM">
+      <label>Opening hours</label><input id="setHours" placeholder="11 AM – 1:30 AM">
       <label>Delivery charges (Rs)</label><input id="setDelCharges" type="number">
       <label>Google rating</label><input id="setRating" placeholder="4.1">
-      <label>Google reviews ki tadaad</label><input id="setReviews" placeholder="1,993">
-      <label>Admin PIN badlein</label><input id="setPin" placeholder="1234">
-      <button class="btn gold" style="width:100%;padding:15px" onclick="saveSettings()">Settings Save Karein</button>
+      <label>Number of Google reviews</label><input id="setReviews" placeholder="1,993">
+      <label>Change Admin PIN</label><input id="setPin" placeholder="1234">
+      <button class="btn gold" style="width:100%;padding:15px" onclick="saveSettings()">Save Settings</button>
     </div>
   </div>
 
   <nav class="nav">
     <button data-p="dash" class="on" onclick="go('dash')">Dashboard</button>
     <button data-p="orders" onclick="go('orders')">Orders</button>
-    <button data-p="add" onclick="go('add')">Dish Add</button>
+    <button data-p="add" onclick="go('add')">Add Dish</button>
     <button data-p="menu" onclick="go('menu')">Dishes</button>
     <button data-p="cats" onclick="go('cats')">Categories</button>
     <button data-p="banner" onclick="go('banner')">Banner</button>
@@ -220,7 +220,7 @@ window.go = p => {
 window.doLogin = () => {
   if($("pin").value === String(settings.adminPin||"1234")){
     $("login").style.display="none"; $("panel").style.display="block"; fillForms();
-  } else $("loginMsg").textContent = "PIN ghalat hai, dobara likhein.";
+  } else $("loginMsg").textContent = "Wrong PIN, please try again.";
 };
 
 /* ---------- save helpers: Firebase + demo local ---------- */
@@ -228,7 +228,7 @@ async function saveSettingsPatch(patch){
   settings = {...settings, ...patch};
   localStorage.setItem("cs-settings", JSON.stringify(settings));
   try{ await setDoc(doc(db,"charsi_settings","main"), settings, {merge:true}); }catch(e){}
-  toast("Save ho gaya");
+  toast("Saved");
 }
 async function saveCategories(){
   localStorage.setItem("cs-categories", JSON.stringify(categories));
@@ -254,15 +254,15 @@ function fileToDataURL(file, maxW=900){
 }
 
 /* ---------- dashboard + orders ---------- */
-const label={new:["Naya Order","b-new"],preparing:["Ban Raha Hai","b-prep"],onway:["Rider Nikal Gaya","b-way"],delivered:["Pohanch Gaya","b-done"],cancelled:["Cancel","b-done"]};
+const label={new:["New Order","b-new"],preparing:["Preparing","b-prep"],onway:["Rider On The Way","b-way"],delivered:["Delivered","b-done"],cancelled:["Cancel","b-done"]};
 function allOrders(){
   const local = JSON.parse(localStorage.getItem("cs-orders")||"[]");
   return [...local, ...orders.filter(o=>!local.some(l=>l.orderId===o.orderId))];
 }
 function orderCard(o){
   const items=o.items.map(i=>`${i.qty} x ${i.name}`).join(", ");
-  const loc=o.location?`<a style="color:var(--gold2);font-weight:800" target="_blank" href="https://maps.google.com/?q=${o.location.lat},${o.location.lng}">Live Location Dekhein</a>`:"";
-  const next={new:["preparing","Order Accept — Banana Shuru"],preparing:["onway","Rider Nikal Gaya"],onway:["delivered","Pohanch Gaya"]}[o.status];
+  const loc=o.location?`<a style="color:var(--gold2);font-weight:800" target="_blank" href="https://maps.google.com/?q=${o.location.lat},${o.location.lng}">View Live Location</a>`:"";
+  const next={new:["preparing","Accept Order — Start Preparing"],preparing:["onway","Rider On The Way"],onway:["delivered","Delivered"]}[o.status];
   return `<div class="row">
     <div class="flex"><b>${o.orderId}</b><span class="badge ${label[o.status]?.[1]||'b-new'}">${label[o.status]?.[0]||o.status}</span></div>
     <div class="meta">${items}</div>
@@ -280,7 +280,7 @@ window.setStatus = async (id,status) => {
   const lo=local.find(o=>o.id===id);
   if(lo){ lo.status=status; localStorage.setItem("cs-orders",JSON.stringify(local)); renderOrders(); }
   try{ await updateDoc(doc(db,"charsi_orders",id),{status}); }catch(e){}
-  toast("Status update ho gaya");
+  toast("Status updated");
 };
 function renderOrders(){
   const list=allOrders();
@@ -290,11 +290,11 @@ function renderOrders(){
   $("stSale").textContent=rs(todays.filter(o=>o.status!=="cancelled").reduce((a,o)=>a+(o.total||0),0));
   $("stPending").textContent=list.filter(o=>["new","preparing","onway"].includes(o.status)).length;
   $("stDishes").textContent=menu.length;
-  $("recentOrders").innerHTML=list.slice(0,5).map(orderCard).join("")||`<p style="padding:16px;color:var(--mut)">Abhi koi order nahi aaya.</p>`;
-  const filters=[["all","Saare"],["new","Naye"],["preparing","Ban Rahe"],["onway","Rider Par"],["delivered","Pohanch Gaye"],["cancelled","Cancel"]];
+  $("recentOrders").innerHTML=list.slice(0,5).map(orderCard).join("")||`<p style="padding:16px;color:var(--mut)">No orders yet.</p>`;
+  const filters=[["all","All"],["new","New"],["preparing","Preparing"],["onway","On The Way"],["delivered","Delivered"],["cancelled","Cancel"]];
   $("orderFilters").innerHTML=filters.map(([k,t])=>`<button class="${orderFilter===k?'on':''}" onclick="setFilter('${k}')">${t}</button>`).join("");
   const shown=orderFilter==="all"?list:list.filter(o=>o.status===orderFilter);
-  $("ordersList").innerHTML=shown.map(orderCard).join("")||`<p style="padding:16px;color:var(--mut)">Is qisam ka koi order nahi.</p>`;
+  $("ordersList").innerHTML=shown.map(orderCard).join("")||`<p style="padding:16px;color:var(--mut)">No orders of this type.</p>`;
 }
 window.setFilter=k=>{orderFilter=k;renderOrders();};
 
@@ -304,20 +304,20 @@ function fillCatSelect(){
 }
 window.addDish = async () => {
   const name=$("newName").value.trim(), full=Number($("newFull").value);
-  if(!name||!full) return toast("Naam aur full price lazmi hai");
+  if(!name||!full) return toast("Name and full price are required");
   const img=await fileToDataURL($("newImgFile").files[0]);
   const dish={name,cat:$("newCat").value,full,half:Number($("newHalf").value)||null,desc:$("newDesc").value.trim(),active:true,sort:menu.length+1,img};
   try{ await addDoc(collection(db,"charsi_menu"),dish); }
   catch(e){ dish.id="local"+Date.now(); menu.push(dish); renderMenu(); }
   $("newName").value="";$("newFull").value="";$("newHalf").value="";$("newDesc").value="";$("newImgFile").value="";
-  toast("Dish add ho gayi"); go("menu");
+  toast("Dish added"); go("menu");
 };
 function renderMenu(){
   $("menuList").innerHTML=menu.map(d=>`<div class="row">
     <div class="flex"><div><b>${d.name}</b><div class="meta">${d.cat} • ${rs(d.full)}${d.half?" / Half "+rs(d.half):""}</div></div>
     <label class="switch"><input type="checkbox" ${d.active?"checked":""} onchange="toggleDish('${d.id}',this.checked)"><i></i></label></div>
     <div class="btns">
-      <button class="btn" onclick="editPrice('${d.id}')">Price Badlo</button>
+      <button class="btn" onclick="editPrice('${d.id}')">Change Price</button>
       <button class="btn red" onclick="delDish('${d.id}')">Delete</button>
     </div></div>`).join("");
   $("stDishes").textContent=menu.length;
@@ -325,41 +325,41 @@ function renderMenu(){
 window.toggleDish=async(id,on)=>{
   const d=menu.find(m=>m.id===id); if(d)d.active=on;
   try{ await updateDoc(doc(db,"charsi_menu",id),{active:on}); }catch(e){}
-  toast(on?"Dish show ho rahi hai":"Dish hide ho gayi");
+  toast(on?"Dish is now visible":"Dish hidden");
 };
 window.editPrice=async id=>{
   const d=menu.find(m=>m.id===id); if(!d)return;
-  const p=prompt(d.name+" — nayi full price (Rs)",d.full); if(!p)return;
+  const p=prompt(d.name+" — new full price (Rs)",d.full); if(!p)return;
   d.full=Number(p); renderMenu();
   try{ await updateDoc(doc(db,"charsi_menu",id),{full:Number(p)}); }catch(e){}
-  toast("Price update ho gayi");
+  toast("Price updated");
 };
 window.delDish=async id=>{
-  if(!confirm("Ye dish delete kar dein?"))return;
+  if(!confirm("Delete this dish?"))return;
   menu=menu.filter(m=>m.id!==id); renderMenu();
   try{ await deleteDoc(doc(db,"charsi_menu",id)); }catch(e){}
-  toast("Dish delete ho gayi");
+  toast("Dish deleted");
 };
 
 /* ---------- categories ---------- */
 window.addCategory=async()=>{
-  const name=$("catName").value.trim(); if(!name)return toast("Category ka naam likhein");
+  const name=$("catName").value.trim(); if(!name)return toast("Enter category name");
   const img=await fileToDataURL($("catImgFile").files[0],400);
   categories.push({id:"cat"+Date.now(),name,img,sort:categories.length+1});
   $("catName").value="";$("catImgFile").value="";
-  await saveCategories(); toast("Category add ho gayi");
+  await saveCategories(); toast("Category added");
 };
 window.editCategory=async id=>{
   const c=categories.find(x=>x.id===id); if(!c)return;
-  const n=prompt("Category ka naya naam",c.name); if(!n)return;
-  c.name=n; await saveCategories(); toast("Category update ho gayi");
+  const n=prompt("New category name",c.name); if(!n)return;
+  c.name=n; await saveCategories(); toast("Category updated");
 };
 window.delCategory=async id=>{
-  if(!confirm("Ye category button delete kar dein?"))return;
+  if(!confirm("Delete this category button?"))return;
   categories=categories.filter(c=>c.id!==id);
   localStorage.setItem("cs-categories",JSON.stringify(categories));
   try{ await deleteDoc(doc(db,"charsi_categories",id)); }catch(e){}
-  renderCats(); fillCatSelect(); toast("Category delete ho gayi");
+  renderCats(); fillCatSelect(); toast("Category deleted");
 };
 function renderCats(){
   $("catList").innerHTML=categories.map(c=>`<div class="row"><div class="flex">
@@ -375,7 +375,7 @@ function fillForms(){
   $("setBannerText").value=settings.bannerText||"";
   $("setAnnounce").value=settings.announce||"Free Home Delivery — Separate Family Hall";
   $("setDealTitle").value=settings.dealTitle||"Family Deals";
-  $("setFamilyText").value=settings.familyText||"Family ke liye alag hall mojood hai. Stadium Road Food Street, Sargodha.";
+  $("setFamilyText").value=settings.familyText||"A separate family hall is available. Stadium Road Food Street, Sargodha.";
   $("setOrderWA").value=settings.orderWhatsApp||""; $("setCall").value=settings.callNumber||"";
   $("setDeliveryNo").value=settings.deliveryNumber||"";
   $("setFB").value=settings.facebook||""; $("setIG").value=settings.instagram||""; $("setTT").value=settings.tiktok||"";
@@ -390,17 +390,17 @@ window.saveBanner=async()=>{
   await saveSettingsPatch(patch);
 };
 window.saveContact=()=>saveSettingsPatch({
-  orderWhatsApp:$("setOrderWA").value.replace(/\D/g,""), callNumber:$("setCall").value.trim(),
-  deliveryNumber:$("setDeliveryNo").value.trim(), facebook:$("setFB").value.trim(),
+  orderWhatsApp:$("setOrderWA").value.replace(/\D/g,""), callPhone:$("setCall").value.trim(),
+  deliveryPhone:$("setDeliveryNo").value.trim(), facebook:$("setFB").value.trim(),
   instagram:$("setIG").value.trim(), tiktok:$("setTT").value.trim()
 });
 window.useMyLocation=()=>{
-  $("locMsg").textContent="Location li ja rahi hai...";
+  $("locMsg").textContent="Getting your location...";
   navigator.geolocation.getCurrentPosition(p=>{
     $("setMapQuery").value=p.coords.latitude+","+p.coords.longitude;
     $("setMapLink").value="https://maps.google.com/?q="+p.coords.latitude+","+p.coords.longitude;
-    $("locMsg").textContent="Location lag gayi. Ab Save dabayein.";
-  },()=>{$("locMsg").textContent="Location nahi mili. Address haath se likh dein.";});
+    $("locMsg").textContent="Location attached. Now press Save.";
+  },()=>{$("locMsg").textContent="Location not found. Please type the address.";});
 };
 window.saveLocation=()=>saveSettingsPatch({
   address:$("setAddress").value.trim(), mapQuery:$("setMapQuery").value.trim(), mapLink:$("setMapLink").value.trim()
@@ -412,24 +412,24 @@ window.saveSettings=()=>saveSettingsPatch({
 
 /* ---------- videos ---------- */
 window.addVideo=async()=>{
-  const f=$("vidFile").files[0]; if(!f)return toast("Pehle gallery se video chunein");
-  toast("Video lag rahi hai...");
+  const f=$("vidFile").files[0]; if(!f)return toast("Please choose a video from gallery first");
+  toast("Adding video...");
   const url=await fileToDataURL(f), thumb=await fileToDataURL($("vidThumbFile").files[0],600);
   const v={title:$("vidTitle").value.trim(),desc:$("vidDesc").value.trim(),url,thumb,hidden:false,createdAt:serverTimestamp()};
   try{ await addDoc(collection(db,"charsi_videos"),v); }
   catch(e){ v.id="local"+Date.now(); videos.unshift(v); renderVideos(); }
   $("vidTitle").value="";$("vidDesc").value="";$("vidFile").value="";$("vidThumbFile").value="";
-  toast("Video lag gayi");
+  toast("Video added");
 };
 function renderVideos(){
   $("videoList").innerHTML=videos.map(v=>`<div class="row">
     <video controls preload="metadata" ${v.thumb?`poster="${v.thumb}"`:""} src="${v.url}"></video>
     <b style="display:block;margin-top:10px">${v.title||""}</b><div class="meta">${v.desc||""}</div>
     <div class="btns">
-      <button class="btn" onclick="toggleVideo('${v.id}',${!v.hidden})">${v.hidden?"Show Karein":"Hide Karein"}</button>
-      <button class="btn" onclick="editVideo('${v.id}')">Title Edit</button>
+      <button class="btn" onclick="toggleVideo('${v.id}',${!v.hidden})">${v.hidden?"Show":"Hide"}</button>
+      <button class="btn" onclick="editVideo('${v.id}')">Edit Title</button>
       <button class="btn red" onclick="delVideo('${v.id}')">Delete</button>
-    </div></div>`).join("")||`<p style="padding:16px;color:var(--mut)">Abhi koi video nahi lagi.</p>`;
+    </div></div>`).join("")||`<p style="padding:16px;color:var(--mut)">No videos yet.</p>`;
 }
 window.toggleVideo=async(id,hidden)=>{
   const v=videos.find(x=>x.id===id); if(v)v.hidden=hidden; renderVideos();
@@ -437,12 +437,12 @@ window.toggleVideo=async(id,hidden)=>{
 };
 window.editVideo=async id=>{
   const v=videos.find(x=>x.id===id); if(!v)return;
-  const t=prompt("Video ka naya title",v.title||""); if(t===null)return;
+  const t=prompt("New video title",v.title||""); if(t===null)return;
   v.title=t; renderVideos();
   try{ await updateDoc(doc(db,"charsi_videos",id),{title:t}); }catch(e){}
 };
 window.delVideo=async id=>{
-  if(!confirm("Ye video delete kar dein?"))return;
+  if(!confirm("Delete this video?"))return;
   videos=videos.filter(v=>v.id!==id); renderVideos();
   try{ await deleteDoc(doc(db,"charsi_videos",id)); }catch(e){}
 };
