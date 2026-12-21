@@ -7,10 +7,11 @@
 <style>
 :root{--bg:#14110e;--card:#1e1a15;--gold:#d4af37;--gold2:#f5d782;--maroon:#7a1419;--cream:#faf3dc;--mut:#b8ab90;--green:#25d366}
 *{box-sizing:border-box;margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif}
-body{background:var(--bg);color:var(--cream);max-width:560px;margin:0 auto;padding-bottom:90px}
-.sec{padding:18px 16px 4px}.sec h2{font-size:21px;color:var(--gold2)}
+body{background:var(--bg);color:var(--cream);max-width:560px;margin:0 auto;padding-bottom:96px}
 .logo{font-size:26px;font-weight:900;color:var(--gold2);padding:20px 16px 0}
 .sub{color:var(--mut);padding:2px 16px 0;font-size:14px}
+.sec{padding:18px 16px 4px}.sec h2{font-size:21px;color:var(--gold2)}
+.sec p{color:var(--mut);font-size:13px;margin-top:3px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 16px}
 .stat{background:var(--card);border:1px solid #3a2f1e;border-radius:16px;padding:16px}
 .stat b{font-size:24px;color:var(--gold2);display:block}
@@ -25,112 +26,172 @@ body{background:var(--bg);color:var(--cream);max-width:560px;margin:0 auto;paddi
 input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #3a2f1e;background:var(--card);color:var(--cream);margin:5px 0 11px;font-size:15px}
 label{font-size:13px;color:var(--mut)}
 .form{padding:6px 16px}
-.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;background:#1a1611;border-top:1px solid #3a2f1e;display:flex;z-index:9}
-.nav button{flex:1;background:none;border:0;color:var(--mut);padding:12px 0;font-size:12px;font-weight:700;cursor:pointer}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;background:#1a1611;border-top:1px solid #3a2f1e;display:flex;overflow-x:auto;z-index:9}
+.nav button{flex:1 0 auto;background:none;border:0;color:var(--mut);padding:11px 10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
 .nav button.on{color:var(--gold2)}
 .page{display:none}.page.on{display:block}
 .badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:800}
 .b-new{background:#14532d;color:#86efac}.b-prep{background:#713f12;color:#fde68a}.b-way{background:#1e3a5f;color:#93c5fd}.b-done{background:#333;color:#ccc}
-.switch{position:relative;width:50px;height:28px;flex:0 0 auto}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:10px 16px}
+.filters button{flex:0 0 auto;padding:8px 14px;border-radius:20px;border:1px solid #3a2f1e;background:var(--card);color:var(--mut);font-weight:700;cursor:pointer}
+.filters button.on{background:var(--gold);color:#1a1408;border-color:var(--gold)}
+.thumb{width:100%;height:150px;object-fit:cover;border-radius:14px;border:1px solid #3a2f1e}
+.catimg{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.toast{position:fixed;bottom:104px;left:50%;transform:translateX(-50%);background:var(--gold);color:#1a1408;padding:12px 20px;border-radius:30px;font-weight:800;display:none;z-index:20}
+#login{padding:40px 20px;text-align:center}
+video{width:100%;border-radius:14px}
+.switch{position:relative;width:52px;height:30px;flex:0 0 auto}
 .switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:2}
 .switch i{position:absolute;inset:0;background:#444;border-radius:30px;transition:.2s}
-.switch i:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;background:#fff;border-radius:50%;transition:.2s}
-.switch input:checked + i{background:var(--gold)}
+.switch i:after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s}
+.switch input:checked + i{background:var(--green)}
 .switch input:checked + i:after{left:25px}
 .flex{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:var(--gold);color:#1a1408;padding:12px 20px;border-radius:30px;font-weight:800;display:none;z-index:20}
-video{width:100%;border-radius:12px}
-#login{max-width:380px;margin:70px auto;padding:16px;text-align:center}
-.chips{display:flex;gap:8px;padding:10px 16px;overflow-x:auto}
-.chip{flex:0 0 auto;padding:8px 16px;border-radius:20px;border:1px solid var(--gold);background:transparent;color:var(--cream);font-weight:700;cursor:pointer}
-.chip.on{background:var(--gold);color:#1a1408}
 </style>
 </head>
 <body>
 
 <div id="login">
   <div class="logo">CHARSI SHINWARI</div>
-  <p class="sub">Admin Panel — sirf owner ke liye</p>
-  <div class="form" style="margin-top:20px">
-    <label>Admin PIN</label>
-    <input id="pin" type="password" inputmode="numeric" placeholder="PIN likhein">
+  <div class="sub">Admin Panel — PIN likhein</div>
+  <div class="form" style="margin-top:22px">
+    <input id="pin" type="password" inputmode="numeric" placeholder="PIN" style="text-align:center;font-size:22px;letter-spacing:6px">
     <button class="btn gold" style="width:100%;padding:15px" onclick="doLogin()">Login</button>
-    <p class="meta" style="margin-top:10px">Demo PIN: 1234 (Settings se badal sakte hain)</p>
+    <div class="meta" id="loginMsg" style="margin-top:12px"></div>
   </div>
 </div>
 
-<div id="app" style="display:none">
-  <div class="logo">Dashboard</div>
-  <p class="sub">Assalam-o-Alaikum, Owner</p>
+<div id="panel" style="display:none">
+  <div class="logo">Admin Panel</div>
+  <div class="sub">Charsi Shinwari Tikka &amp; BBQ</div>
 
+  <!-- DASHBOARD -->
   <div id="page-dash" class="page on">
     <div class="stats">
       <div class="stat"><b id="stToday">0</b><span>Aaj ke Orders</span></div>
       <div class="stat"><b id="stSale">Rs 0</b><span>Aaj ki Sale</span></div>
       <div class="stat"><b id="stPending">0</b><span>Pending Orders</span></div>
-      <div class="stat"><b id="stTotal">0</b><span>Total Orders</span></div>
+      <div class="stat"><b id="stDishes">0</b><span>Total Dishes</span></div>
     </div>
     <div class="sec"><h2>Recent Orders</h2></div>
     <div id="recentOrders"></div>
   </div>
 
+  <!-- ORDERS -->
   <div id="page-orders" class="page">
-    <div class="sec"><h2>Orders</h2></div>
-    <div class="chips" id="orderChips"></div>
+    <div class="sec"><h2>Orders</h2><p>Har order yahan aata hai, WhatsApp par bhi jata hai</p></div>
+    <div class="filters" id="orderFilters"></div>
     <div id="ordersList"></div>
   </div>
 
-  <div id="page-menu" class="page">
-    <div class="sec"><h2>Menu Manager</h2></div>
+  <!-- ADD PRODUCT -->
+  <div id="page-add" class="page">
+    <div class="sec"><h2>Nayi Dish Add Karein</h2><p>Photo gallery se lagayein, naam, category aur price likhein</p></div>
     <div class="form">
-      <button class="btn gold" style="width:100%" onclick="toggleAdd()">+ Add New Dish</button>
-      <div id="addForm" style="display:none;margin-top:12px">
-        <label>Dish ka naam</label><input id="dName">
-        <label>Category</label><input id="dCat" placeholder="Karahi / BBQ / Rice...">
-        <label>Full price</label><input id="dFull" type="number">
-        <label>Half price (na ho to khaali)</label><input id="dHalf" type="number">
-        <label>Chhoti detail</label><input id="dDesc">
-        <label>Photo (gallery se)</label><input id="dImg" type="file" accept="image/*">
-        <button class="btn gold" style="width:100%" onclick="addDish()">Dish Add Karo</button>
-      </div>
+      <label>Dish ki photo (gallery se)</label>
+      <input type="file" id="newImgFile" accept="image/*">
+      <label>Dish ka naam</label><input id="newName" placeholder="e.g. Chicken Malai Boti">
+      <label>Category</label><select id="newCat"></select>
+      <label>Full price (Rs)</label><input id="newFull" type="number" placeholder="1200">
+      <label>Half price (Rs) — na ho to khaali chhorein</label><input id="newHalf" type="number" placeholder="">
+      <label>Chhoti detail</label><input id="newDesc" placeholder="e.g. 6 pcs, malai wala">
+      <button class="btn gold" style="width:100%;padding:15px" onclick="addDish()">Dish Add Karein</button>
     </div>
+  </div>
+
+  <!-- PRODUCTS LIST -->
+  <div id="page-menu" class="page">
+    <div class="sec"><h2>Saari Dishes</h2><p>Price badlein, dish on/off karein, delete karein</p></div>
     <div id="menuList"></div>
   </div>
 
-  <div id="page-settings" class="page">
-    <div class="sec"><h2>Website Settings</h2></div>
+  <!-- CATEGORIES -->
+  <div id="page-cats" class="page">
+    <div class="sec"><h2>Category Buttons</h2><p>Ye gol button user panel par dikhte hain — Karahi, BBQ, Rice, Chai waghera. Apni marzi se add, edit, delete karein</p></div>
     <div class="form">
-      <label>Banner text</label><input id="sBannerText">
-      <label>Banner photo (gallery se)</label><input id="sBannerImg" type="file" accept="image/*">
-      <label>Order wala WhatsApp number (92 ke saath)</label><input id="sOrderWa">
-      <label>Contact / Call number</label><input id="sCall">
-      <label>Delivery number</label><input id="sDelivery">
-      <label>Facebook link</label><input id="sFb">
-      <label>Instagram link</label><input id="sIg">
-      <label>TikTok link</label><input id="sTt">
-      <label>Timing</label><input id="sHours">
-      <label>Delivery charges (Rs)</label><input id="sDelCharges" type="number">
-      <label>Google rating</label><input id="sRating">
-      <label>Google reviews</label><input id="sReviews">
-      <label>Admin PIN badlein</label><input id="sPin" placeholder="Naya PIN (khaali = purana)">
-      <button class="btn gold" style="width:100%;padding:15px" onclick="saveSettings()">Save Changes</button>
+      <label>Nayi category ka naam</label><input id="catName" placeholder="e.g. Chai">
+      <label>Category ki photo (gallery se, optional)</label>
+      <input type="file" id="catImgFile" accept="image/*">
+      <button class="btn gold" style="width:100%;padding:14px" onclick="addCategory()">Category Add Karein</button>
     </div>
-    <div class="sec"><h2>Kitchen Videos</h2></div>
+    <div id="catList"></div>
+  </div>
+
+  <!-- BANNER -->
+  <div id="page-banner" class="page">
+    <div class="sec"><h2>Banner</h2><p>User panel ke sab se upar wali bari photo aur text</p></div>
     <div class="form">
-      <label>Video title</label><input id="vTitle">
-      <label>Description</label><input id="vDesc">
-      <label>Video (gallery se upload)</label><input id="vFile" type="file" accept="video/*">
-      <label>Thumbnail photo (marzi hai)</label><input id="vThumb" type="file" accept="image/*">
-      <button class="btn gold" style="width:100%" onclick="addVideo()">Video Upload Karo</button>
-      <p class="meta" id="upState"></p>
+      <img class="thumb" id="bannerPreview" src="banner.webp">
+      <label style="display:block;margin-top:12px">Nayi banner photo (gallery se)</label>
+      <input type="file" id="bannerFile" accept="image/*">
+      <label>Banner par likha text</label><input id="setBannerText">
+      <button class="btn gold" style="width:100%;padding:15px" onclick="saveBanner()">Banner Save Karein</button>
+    </div>
+  </div>
+
+  <!-- WHATSAPP & CONTACT -->
+  <div id="page-contact" class="page">
+    <div class="sec"><h2>WhatsApp &amp; Contact</h2><p>Order kis WhatsApp par jayega, call number, social links</p></div>
+    <div class="form">
+      <label>Order wala WhatsApp number (92 ke saath)</label><input id="setOrderWA" placeholder="923004960341">
+      <label>Call number (customer call karega)</label><input id="setCall" placeholder="03004960341">
+      <label>Delivery number</label><input id="setDeliveryNo" placeholder="03144901007">
+      <label>Facebook link</label><input id="setFB">
+      <label>Instagram link</label><input id="setIG">
+      <label>TikTok link</label><input id="setTT">
+      <button class="btn gold" style="width:100%;padding:15px" onclick="saveContact()">Contact Save Karein</button>
+    </div>
+  </div>
+
+  <!-- LOCATION -->
+  <div id="page-location" class="page">
+    <div class="sec"><h2>Restaurant ki Location</h2><p>Map, address aur directions — yahan se change karein</p></div>
+    <div class="form">
+      <label>Address (jo user ko dikhega)</label><textarea id="setAddress" rows="2"></textarea>
+      <label>Google Map par jagah ka naam / search</label><input id="setMapQuery" placeholder="Charsi Shinwari Tikka BBQ Sargodha">
+      <label>Directions wala link (optional)</label><input id="setMapLink" placeholder="https://www.google.com/maps/...">
+      <button class="btn" style="width:100%;margin-bottom:10px" onclick="useMyLocation()">Meri Mojooda Location Lagao (shop par khade ho kar)</button>
+      <div class="meta" id="locMsg" style="margin-bottom:10px"></div>
+      <button class="btn gold" style="width:100%;padding:15px" onclick="saveLocation()">Location Save Karein</button>
+    </div>
+  </div>
+
+  <!-- VIDEOS -->
+  <div id="page-videos" class="page">
+    <div class="sec"><h2>Kitchen Videos</h2><p>Gallery se video lagayein, jitni marzi. Hide, delete, title edit sab yahan se</p></div>
+    <div class="form">
+      <label>Video ka title</label><input id="vidTitle" placeholder="e.g. Shinwari Karahi ban rahi hai">
+      <label>Detail</label><input id="vidDesc" placeholder="Chhoti si detail">
+      <label>Video (gallery se)</label><input type="file" id="vidFile" accept="video/*">
+      <label>Thumbnail photo (optional)</label><input type="file" id="vidThumbFile" accept="image/*">
+      <button class="btn gold" style="width:100%;padding:14px" onclick="addVideo()">Video Lagayein</button>
     </div>
     <div id="videoList"></div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div id="page-settings" class="page">
+    <div class="sec"><h2>Settings</h2><p>Timing, delivery charges, rating, PIN</p></div>
+    <div class="form">
+      <label>Khulne ka time</label><input id="setHours" placeholder="11 AM – 1:30 AM">
+      <label>Delivery charges (Rs)</label><input id="setDelCharges" type="number">
+      <label>Google rating</label><input id="setRating" placeholder="4.1">
+      <label>Google reviews ki tadaad</label><input id="setReviews" placeholder="1,993">
+      <label>Admin PIN badlein</label><input id="setPin" placeholder="1234">
+      <button class="btn gold" style="width:100%;padding:15px" onclick="saveSettings()">Settings Save Karein</button>
+    </div>
   </div>
 
   <nav class="nav">
     <button data-p="dash" class="on" onclick="go('dash')">Dashboard</button>
     <button data-p="orders" onclick="go('orders')">Orders</button>
-    <button data-p="menu" onclick="go('menu')">Menu</button>
+    <button data-p="add" onclick="go('add')">Dish Add</button>
+    <button data-p="menu" onclick="go('menu')">Dishes</button>
+    <button data-p="cats" onclick="go('cats')">Categories</button>
+    <button data-p="banner" onclick="go('banner')">Banner</button>
+    <button data-p="contact" onclick="go('contact')">WhatsApp</button>
+    <button data-p="location" onclick="go('location')">Location</button>
+    <button data-p="videos" onclick="go('videos')">Videos</button>
     <button data-p="settings" onclick="go('settings')">Settings</button>
   </nav>
 </div>
@@ -138,144 +199,268 @@ video{width:100%;border-radius:12px}
 <div class="toast" id="toast"></div>
 
 <script type="module">
-import { db, collection, doc, onSnapshot, addDoc, setDoc, updateDoc, deleteDoc, seedIfEmpty, DEFAULT_SETTINGS, SEED_MENU, rs, serverTimestamp } from "./shared.js";
-const $=id=>document.getElementById(id);
-const toast=m=>{const t=$("toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",2600);};
-let settings={...DEFAULT_SETTINGS}, menu=[], orders=[], videos=[], orderFilter="all";
+import { db, collection, doc, onSnapshot, addDoc, setDoc, updateDoc, deleteDoc, seedIfEmpty, DEFAULT_SETTINGS, DEFAULT_CATEGORIES, SEED_MENU, rs, serverTimestamp } from "./shared.js";
 
-// Cloudinary free media upload (unsigned). Owner ka apna account baad mein lag sakta hai.
-const CLOUD={name:"demo",preset:"docs_upload_example_us_preset"};
-async function uploadMedia(file){
-  const fd=new FormData(); fd.append("file",file); fd.append("upload_preset",CLOUD.preset);
-  const r=await fetch(`https://api.cloudinary.com/v1_1/${CLOUD.name}/auto/upload`,{method:"POST",body:fd});
-  const j=await r.json();
-  if(!j.secure_url) throw new Error(j.error?.message||"upload fail");
-  return j.secure_url;
-}
+const $ = id => document.getElementById(id);
+const toast = m => { const t=$("toast"); t.textContent=m; t.style.display="block"; setTimeout(()=>t.style.display="none",2800); };
+let settings = {...DEFAULT_SETTINGS, ...(JSON.parse(localStorage.getItem("cs-settings")||"null")||{})};
+let menu = [], orders = [], videos = [];
+let categories = JSON.parse(localStorage.getItem("cs-categories")||"null") || DEFAULT_CATEGORIES.map((c,i)=>({id:"cat"+i,...c}));
+let orderFilter = "all";
 
-window.doLogin=()=>{
-  const pin=settings.adminPin||"1234";
-  if($("pin").value===pin){ $("login").style.display="none"; $("app").style.display="block"; }
-  else toast("PIN ghalat hai");
-};
-window.go=p=>{
+window.go = p => {
   document.querySelectorAll(".page").forEach(e=>e.classList.remove("on"));
   $("page-"+p).classList.add("on");
   document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.p===p));
   window.scrollTo(0,0);
 };
+window.doLogin = () => {
+  if($("pin").value === String(settings.adminPin||"1234")){
+    $("login").style.display="none"; $("panel").style.display="block"; fillForms();
+  } else $("loginMsg").textContent = "PIN ghalat hai, dobara likhein.";
+};
 
-const label={new:["New Order","b-new"],preparing:["Preparing","b-prep"],onway:["Rider Nikal Gaya","b-way"],delivered:["Delivered","b-done"],cancelled:["Cancelled","b-done"]};
+/* ---------- save helpers: Firebase + demo local ---------- */
+async function saveSettingsPatch(patch){
+  settings = {...settings, ...patch};
+  localStorage.setItem("cs-settings", JSON.stringify(settings));
+  try{ await setDoc(doc(db,"charsi_settings","main"), settings, {merge:true}); }catch(e){}
+  toast("Save ho gaya");
+}
+async function saveCategories(){
+  localStorage.setItem("cs-categories", JSON.stringify(categories));
+  try{
+    for(const c of categories){
+      if(String(c.id).startsWith("cat")) { const r=await addDoc(collection(db,"charsi_categories"),{name:c.name,img:c.img||"",sort:c.sort||0}); c.id=r.id; }
+      else await setDoc(doc(db,"charsi_categories",c.id),{name:c.name,img:c.img||"",sort:c.sort||0});
+    }
+  }catch(e){}
+  renderCats(); fillCatSelect();
+}
+function fileToDataURL(file, maxW=900){
+  return new Promise(res=>{
+    if(!file) return res("");
+    if(file.type.startsWith("video")){ const r=new FileReader(); r.onload=()=>res(r.result); r.readAsDataURL(file); return; }
+    const img=new Image(); img.onload=()=>{
+      const scale=Math.min(1,maxW/img.width), c=document.createElement("canvas");
+      c.width=img.width*scale; c.height=img.height*scale;
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+      res(c.toDataURL("image/jpeg",0.82));
+    }; img.src=URL.createObjectURL(file);
+  });
+}
+
+/* ---------- dashboard + orders ---------- */
+const label={new:["Naya Order","b-new"],preparing:["Ban Raha Hai","b-prep"],onway:["Rider Nikal Gaya","b-way"],delivered:["Pohanch Gaya","b-done"],cancelled:["Cancel","b-done"]};
+function allOrders(){
+  const local = JSON.parse(localStorage.getItem("cs-orders")||"[]");
+  return [...local, ...orders.filter(o=>!local.some(l=>l.orderId===o.orderId))];
+}
 function orderCard(o){
-  const when=o.createdAt?.seconds?new Date(o.createdAt.seconds*1000).toLocaleString("en-PK",{hour:"numeric",minute:"2-digit",day:"numeric",month:"short"}):"";
-  return `<div class="row"><div class="flex"><b>${o.orderId}</b><span class="badge ${label[o.status]?.[1]}">${label[o.status]?.[0]||o.status}</span></div>
-  <div class="meta">${o.name} • ${o.phone} • ${when}</div>
-  <div class="meta">${o.items.map(i=>i.qty+" x "+i.name).join(", ")}</div>
-  <div class="meta">${o.address||""} ${o.location?`• <a style="color:var(--gold2)" target="_blank" href="https://maps.google.com/?q=${o.location.lat},${o.location.lng}">Live Location</a>`:""}</div>
-  <div class="flex" style="margin-top:8px"><span class="meta">${o.payment}</span><b style="color:var(--gold2)">${rs(o.total)}</b></div>
-  <div class="btns">
-    ${o.status==="new"?`<button class="btn gold" onclick="setStatus('${o.id}','preparing')">Accept</button>`:""}
-    ${o.status==="preparing"?`<button class="btn gold" onclick="setStatus('${o.id}','onway')">Rider Nikal Gaya</button>`:""}
-    ${o.status==="onway"?`<button class="btn gold" onclick="setStatus('${o.id}','delivered')">Mark Delivered</button>`:""}
-    <a class="btn" href="tel:${o.phone}">Call Customer</a>
-    <a class="btn wa" target="_blank" href="https://wa.me/${(o.phone||"").replace(/\D/g,"").replace(/^0/,"92")}">WhatsApp</a>
-    ${o.status!=="delivered"&&o.status!=="cancelled"?`<button class="btn red" onclick="setStatus('${o.id}','cancelled')">Cancel</button>`:""}
-  </div></div>`;
-}
-window.setStatus=async(id,s)=>{ await updateDoc(doc(db,"charsi_orders",id),{status:s}); toast("Order update ho gaya"); };
-window.setFilter=f=>{orderFilter=f;renderOrders();};
-function renderOrders(){
-  const chips=[["all","All"],["new","New"],["preparing","Preparing"],["onway","On The Way"],["delivered","Delivered"],["cancelled","Cancelled"]];
-  $("orderChips").innerHTML=chips.map(([f,t])=>`<button class="chip ${orderFilter===f?'on':''}" onclick="setFilter('${f}')">${t}</button>`).join("");
-  const list=orders.filter(o=>orderFilter==="all"||o.status===orderFilter);
-  $("ordersList").innerHTML=list.map(orderCard).join("")||`<p style="padding:16px;color:var(--mut)">Is haal mein koi order nahi.</p>`;
-  const today=new Date().toDateString();
-  const todays=orders.filter(o=>o.createdAt?.seconds&&new Date(o.createdAt.seconds*1000).toDateString()===today&&o.status!=="cancelled");
-  $("stToday").textContent=todays.length;
-  $("stSale").textContent=rs(todays.reduce((a,o)=>a+o.total,0));
-  $("stPending").textContent=orders.filter(o=>["new","preparing","onway"].includes(o.status)).length;
-  $("stTotal").textContent=orders.length;
-  $("recentOrders").innerHTML=orders.slice(0,5).map(orderCard).join("")||`<p style="padding:16px;color:var(--mut)">Abhi koi order nahi aaya.</p>`;
-}
-
-function renderMenu(){
-  $("menuList").innerHTML=menu.map(m=>`<div class="row"><div class="flex">
-    <div><b>${m.name}</b><div class="meta">${m.cat} • ${rs(m.full)}${m.half?" / Half "+rs(m.half):""}</div></div>
-    <label class="switch"><input type="checkbox" ${m.active?"checked":""} onchange="toggleDish('${m.id}',this.checked)"><i></i></label></div>
+  const items=o.items.map(i=>`${i.qty} x ${i.name}`).join(", ");
+  const loc=o.location?`<a style="color:var(--gold2);font-weight:800" target="_blank" href="https://maps.google.com/?q=${o.location.lat},${o.location.lng}">Live Location Dekhein</a>`:"";
+  const next={new:["preparing","Order Accept — Banana Shuru"],preparing:["onway","Rider Nikal Gaya"],onway:["delivered","Pohanch Gaya"]}[o.status];
+  return `<div class="row">
+    <div class="flex"><b>${o.orderId}</b><span class="badge ${label[o.status]?.[1]||'b-new'}">${label[o.status]?.[0]||o.status}</span></div>
+    <div class="meta">${items}</div>
+    <div class="meta">${o.name} • ${o.phone} • ${o.address||""} ${loc}</div>
+    <div class="meta">Payment: ${o.payment||""} • <b style="color:var(--gold2)">${rs(o.total)}</b></div>
     <div class="btns">
-      <button class="btn" onclick="editPrice('${m.id}',${m.full})">Price Badlo</button>
-      <button class="btn red" onclick="delDish('${m.id}')">Delete</button>
+      ${next?`<button class="btn gold" onclick="setStatus('${o.id}','${next[0]}')">${next[1]}</button>`:""}
+      <a class="btn" href="tel:${o.phone}">Call Customer</a>
+      <a class="btn wa" target="_blank" href="https://wa.me/${(o.phone||"").replace(/\D/g,"").replace(/^0/,"92")}">WhatsApp</a>
+      ${o.status!=="delivered"&&o.status!=="cancelled"?`<button class="btn red" onclick="setStatus('${o.id}','cancelled')">Cancel</button>`:""}
+    </div></div>`;
+}
+window.setStatus = async (id,status) => {
+  const local=JSON.parse(localStorage.getItem("cs-orders")||"[]");
+  const lo=local.find(o=>o.id===id);
+  if(lo){ lo.status=status; localStorage.setItem("cs-orders",JSON.stringify(local)); renderOrders(); }
+  try{ await updateDoc(doc(db,"charsi_orders",id),{status}); }catch(e){}
+  toast("Status update ho gaya");
+};
+function renderOrders(){
+  const list=allOrders();
+  const today=new Date().toDateString();
+  const todays=list.filter(o=>o.createdAt?.seconds && new Date(o.createdAt.seconds*1000).toDateString()===today);
+  $("stToday").textContent=todays.length;
+  $("stSale").textContent=rs(todays.filter(o=>o.status!=="cancelled").reduce((a,o)=>a+(o.total||0),0));
+  $("stPending").textContent=list.filter(o=>["new","preparing","onway"].includes(o.status)).length;
+  $("stDishes").textContent=menu.length;
+  $("recentOrders").innerHTML=list.slice(0,5).map(orderCard).join("")||`<p style="padding:16px;color:var(--mut)">Abhi koi order nahi aaya.</p>`;
+  const filters=[["all","Saare"],["new","Naye"],["preparing","Ban Rahe"],["onway","Rider Par"],["delivered","Pohanch Gaye"],["cancelled","Cancel"]];
+  $("orderFilters").innerHTML=filters.map(([k,t])=>`<button class="${orderFilter===k?'on':''}" onclick="setFilter('${k}')">${t}</button>`).join("");
+  const shown=orderFilter==="all"?list:list.filter(o=>o.status===orderFilter);
+  $("ordersList").innerHTML=shown.map(orderCard).join("")||`<p style="padding:16px;color:var(--mut)">Is qisam ka koi order nahi.</p>`;
+}
+window.setFilter=k=>{orderFilter=k;renderOrders();};
+
+/* ---------- dishes ---------- */
+function fillCatSelect(){
+  $("newCat").innerHTML=categories.map(c=>`<option>${c.name}</option>`).join("");
+}
+window.addDish = async () => {
+  const name=$("newName").value.trim(), full=Number($("newFull").value);
+  if(!name||!full) return toast("Naam aur full price lazmi hai");
+  const img=await fileToDataURL($("newImgFile").files[0]);
+  const dish={name,cat:$("newCat").value,full,half:Number($("newHalf").value)||null,desc:$("newDesc").value.trim(),active:true,sort:menu.length+1,img};
+  try{ await addDoc(collection(db,"charsi_menu"),dish); }
+  catch(e){ dish.id="local"+Date.now(); menu.push(dish); renderMenu(); }
+  $("newName").value="";$("newFull").value="";$("newHalf").value="";$("newDesc").value="";$("newImgFile").value="";
+  toast("Dish add ho gayi"); go("menu");
+};
+function renderMenu(){
+  $("menuList").innerHTML=menu.map(d=>`<div class="row">
+    <div class="flex"><div><b>${d.name}</b><div class="meta">${d.cat} • ${rs(d.full)}${d.half?" / Half "+rs(d.half):""}</div></div>
+    <label class="switch"><input type="checkbox" ${d.active?"checked":""} onchange="toggleDish('${d.id}',this.checked)"><i></i></label></div>
+    <div class="btns">
+      <button class="btn" onclick="editPrice('${d.id}')">Price Badlo</button>
+      <button class="btn red" onclick="delDish('${d.id}')">Delete</button>
     </div></div>`).join("");
+  $("stDishes").textContent=menu.length;
 }
-window.toggleDish=async(id,on)=>{ await updateDoc(doc(db,"charsi_menu",id),{active:on}); toast(on?"Dish website par dikhegi":"Dish chhup gayi"); };
-window.editPrice=async(id,cur)=>{ const p=prompt("Nayi full price (Rs)",cur); if(p) { await updateDoc(doc(db,"charsi_menu",id),{full:Number(p)}); toast("Price badal gayi"); } };
-window.delDish=async id=>{ if(confirm("Dish delete kar dein?")){ await deleteDoc(doc(db,"charsi_menu",id)); toast("Dish delete ho gayi"); } };
-window.toggleAdd=()=>{ const f=$("addForm"); f.style.display=f.style.display==="none"?"block":"none"; };
-window.addDish=async()=>{
-  const name=$("dName").value.trim(), full=Number($("dFull").value);
-  if(!name||!full) return toast("Naam aur price lazmi hai");
-  let img="";
-  if($("dImg").files[0]){ toast("Photo upload ho rahi hai..."); img=await uploadMedia($("dImg").files[0]); }
-  await addDoc(collection(db,"charsi_menu"),{name,cat:$("dCat").value.trim()||"Special",full,
-    half:Number($("dHalf").value)||null,desc:$("dDesc").value.trim(),active:true,sort:menu.length+1,img});
-  toast("Dish add ho gayi"); toggleAdd();
+window.toggleDish=async(id,on)=>{
+  const d=menu.find(m=>m.id===id); if(d)d.active=on;
+  try{ await updateDoc(doc(db,"charsi_menu",id),{active:on}); }catch(e){}
+  toast(on?"Dish show ho rahi hai":"Dish hide ho gayi");
+};
+window.editPrice=async id=>{
+  const d=menu.find(m=>m.id===id); if(!d)return;
+  const p=prompt(d.name+" — nayi full price (Rs)",d.full); if(!p)return;
+  d.full=Number(p); renderMenu();
+  try{ await updateDoc(doc(db,"charsi_menu",id),{full:Number(p)}); }catch(e){}
+  toast("Price update ho gayi");
+};
+window.delDish=async id=>{
+  if(!confirm("Ye dish delete kar dein?"))return;
+  menu=menu.filter(m=>m.id!==id); renderMenu();
+  try{ await deleteDoc(doc(db,"charsi_menu",id)); }catch(e){}
+  toast("Dish delete ho gayi");
 };
 
-function fillSettings(){
-  $("sBannerText").value=settings.bannerText||""; $("sOrderWa").value=settings.orderWhatsApp||"";
-  $("sCall").value=settings.callNumber||""; $("sDelivery").value=settings.deliveryNumber||"";
-  $("sFb").value=settings.facebook||""; $("sIg").value=settings.instagram||""; $("sTt").value=settings.tiktok||"";
-  $("sHours").value=settings.hours||""; $("sDelCharges").value=settings.deliveryCharges||0;
-  $("sRating").value=settings.rating||""; $("sReviews").value=settings.reviews||"";
-}
-window.saveSettings=async()=>{
-  const data={bannerText:$("sBannerText").value,orderWhatsApp:$("sOrderWa").value.replace(/\D/g,""),
-    callNumber:$("sCall").value,deliveryNumber:$("sDelivery").value,facebook:$("sFb").value,
-    instagram:$("sIg").value,tiktok:$("sTt").value,hours:$("sHours").value,
-    deliveryCharges:Number($("sDelCharges").value)||0,rating:$("sRating").value,reviews:$("sReviews").value};
-  if($("sPin").value.trim()) data.adminPin=$("sPin").value.trim();
-  if($("sBannerImg").files[0]){ toast("Banner photo upload ho rahi hai..."); data.bannerImg=await uploadMedia($("sBannerImg").files[0]); }
-  await setDoc(doc(db,"charsi_settings","main"),{...settings,...data});
-  toast("Settings save ho gayin — website par foran lag gayin");
+/* ---------- categories ---------- */
+window.addCategory=async()=>{
+  const name=$("catName").value.trim(); if(!name)return toast("Category ka naam likhein");
+  const img=await fileToDataURL($("catImgFile").files[0],400);
+  categories.push({id:"cat"+Date.now(),name,img,sort:categories.length+1});
+  $("catName").value="";$("catImgFile").value="";
+  await saveCategories(); toast("Category add ho gayi");
 };
+window.editCategory=async id=>{
+  const c=categories.find(x=>x.id===id); if(!c)return;
+  const n=prompt("Category ka naya naam",c.name); if(!n)return;
+  c.name=n; await saveCategories(); toast("Category update ho gayi");
+};
+window.delCategory=async id=>{
+  if(!confirm("Ye category button delete kar dein?"))return;
+  categories=categories.filter(c=>c.id!==id);
+  localStorage.setItem("cs-categories",JSON.stringify(categories));
+  try{ await deleteDoc(doc(db,"charsi_categories",id)); }catch(e){}
+  renderCats(); fillCatSelect(); toast("Category delete ho gayi");
+};
+function renderCats(){
+  $("catList").innerHTML=categories.map(c=>`<div class="row"><div class="flex">
+    <div class="flex">${c.img?`<img class="catimg" src="${c.img}">`:`<div class="catimg" style="display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--gold2);background:#2a1c0e">${c.name[0]}</div>`}
+    <b>${c.name}</b></div>
+    <div class="btns" style="margin:0"><button class="btn" onclick="editCategory('${c.id}')">Edit</button>
+    <button class="btn red" onclick="delCategory('${c.id}')">Delete</button></div></div></div>`).join("");
+}
 
+/* ---------- banner / contact / location / settings ---------- */
+function fillForms(){
+  $("bannerPreview").src=settings.bannerImg||"banner.webp";
+  $("setBannerText").value=settings.bannerText||"";
+  $("setOrderWA").value=settings.orderWhatsApp||""; $("setCall").value=settings.callNumber||"";
+  $("setDeliveryNo").value=settings.deliveryNumber||"";
+  $("setFB").value=settings.facebook||""; $("setIG").value=settings.instagram||""; $("setTT").value=settings.tiktok||"";
+  $("setAddress").value=settings.address||""; $("setMapQuery").value=settings.mapQuery||""; $("setMapLink").value=settings.mapLink||"";
+  $("setHours").value=settings.hours||""; $("setDelCharges").value=settings.deliveryCharges||0;
+  $("setRating").value=settings.rating||""; $("setReviews").value=settings.reviews||""; $("setPin").value=settings.adminPin||"1234";
+}
+window.saveBanner=async()=>{
+  const img=await fileToDataURL($("bannerFile").files[0],1200);
+  const patch={bannerText:$("setBannerText").value.trim()};
+  if(img){ patch.bannerImg=img; $("bannerPreview").src=img; }
+  await saveSettingsPatch(patch);
+};
+window.saveContact=()=>saveSettingsPatch({
+  orderWhatsApp:$("setOrderWA").value.replace(/\D/g,""), callNumber:$("setCall").value.trim(),
+  deliveryNumber:$("setDeliveryNo").value.trim(), facebook:$("setFB").value.trim(),
+  instagram:$("setIG").value.trim(), tiktok:$("setTT").value.trim()
+});
+window.useMyLocation=()=>{
+  $("locMsg").textContent="Location li ja rahi hai...";
+  navigator.geolocation.getCurrentPosition(p=>{
+    $("setMapQuery").value=p.coords.latitude+","+p.coords.longitude;
+    $("setMapLink").value="https://maps.google.com/?q="+p.coords.latitude+","+p.coords.longitude;
+    $("locMsg").textContent="Location lag gayi. Ab Save dabayein.";
+  },()=>{$("locMsg").textContent="Location nahi mili. Address haath se likh dein.";});
+};
+window.saveLocation=()=>saveSettingsPatch({
+  address:$("setAddress").value.trim(), mapQuery:$("setMapQuery").value.trim(), mapLink:$("setMapLink").value.trim()
+});
+window.saveSettings=()=>saveSettingsPatch({
+  hours:$("setHours").value.trim(), deliveryCharges:Number($("setDelCharges").value)||0,
+  rating:$("setRating").value.trim(), reviews:$("setReviews").value.trim(), adminPin:$("setPin").value.trim()||"1234"
+});
+
+/* ---------- videos ---------- */
+window.addVideo=async()=>{
+  const f=$("vidFile").files[0]; if(!f)return toast("Pehle gallery se video chunein");
+  toast("Video lag rahi hai...");
+  const url=await fileToDataURL(f), thumb=await fileToDataURL($("vidThumbFile").files[0],600);
+  const v={title:$("vidTitle").value.trim(),desc:$("vidDesc").value.trim(),url,thumb,hidden:false,createdAt:serverTimestamp()};
+  try{ await addDoc(collection(db,"charsi_videos"),v); }
+  catch(e){ v.id="local"+Date.now(); videos.unshift(v); renderVideos(); }
+  $("vidTitle").value="";$("vidDesc").value="";$("vidFile").value="";$("vidThumbFile").value="";
+  toast("Video lag gayi");
+};
 function renderVideos(){
   $("videoList").innerHTML=videos.map(v=>`<div class="row">
     <video controls preload="metadata" ${v.thumb?`poster="${v.thumb}"`:""} src="${v.url}"></video>
-    <b style="display:block;margin-top:8px">${v.title||""}</b><div class="meta">${v.desc||""} ${v.hidden?"• Chhupi hui hai":""}</div>
+    <b style="display:block;margin-top:10px">${v.title||""}</b><div class="meta">${v.desc||""}</div>
     <div class="btns">
-      <button class="btn" onclick="editVideo('${v.id}')">${"Title/Desc Edit"}</button>
-      <button class="btn" onclick="toggleVideo('${v.id}',${!v.hidden})">${v.hidden?"Show Karo":"Hide Karo"}</button>
+      <button class="btn" onclick="toggleVideo('${v.id}',${!v.hidden})">${v.hidden?"Show Karein":"Hide Karein"}</button>
+      <button class="btn" onclick="editVideo('${v.id}')">Title Edit</button>
       <button class="btn red" onclick="delVideo('${v.id}')">Delete</button>
-    </div></div>`).join("")||`<p style="padding:16px;color:var(--mut)">Abhi koi video nahi.</p>`;
+    </div></div>`).join("")||`<p style="padding:16px;color:var(--mut)">Abhi koi video nahi lagi.</p>`;
 }
-window.addVideo=async()=>{
-  const f=$("vFile").files[0];
-  if(!f) return toast("Pehle gallery se video chunein");
-  $("upState").textContent="Video upload ho rahi hai, intezar karein...";
-  try{
-    const url=await uploadMedia(f);
-    let thumb="";
-    if($("vThumb").files[0]) thumb=await uploadMedia($("vThumb").files[0]);
-    await addDoc(collection(db,"charsi_videos"),{title:$("vTitle").value.trim(),desc:$("vDesc").value.trim(),url,thumb,hidden:false,createdAt:serverTimestamp()});
-    $("upState").textContent=""; toast("Video lag gayi");
-  }catch(e){ $("upState").textContent="Upload nahi hua: "+e.message; }
+window.toggleVideo=async(id,hidden)=>{
+  const v=videos.find(x=>x.id===id); if(v)v.hidden=hidden; renderVideos();
+  try{ await updateDoc(doc(db,"charsi_videos",id),{hidden}); }catch(e){}
 };
-window.toggleVideo=async(id,hidden)=>{ await updateDoc(doc(db,"charsi_videos",id),{hidden}); toast(hidden?"Video chhup gayi":"Video dikhne lagi"); };
-window.delVideo=async id=>{ if(confirm("Video delete kar dein?")){ await deleteDoc(doc(db,"charsi_videos",id)); toast("Video delete ho gayi"); } };
 window.editVideo=async id=>{
-  const v=videos.find(x=>x.id===id);
-  const title=prompt("Video title",v.title||""); if(title===null) return;
-  const desc=prompt("Description",v.desc||""); if(desc===null) return;
-  await updateDoc(doc(db,"charsi_videos",id),{title,desc}); toast("Video update ho gayi");
+  const v=videos.find(x=>x.id===id); if(!v)return;
+  const t=prompt("Video ka naya title",v.title||""); if(t===null)return;
+  v.title=t; renderVideos();
+  try{ await updateDoc(doc(db,"charsi_videos",id),{title:t}); }catch(e){}
+};
+window.delVideo=async id=>{
+  if(!confirm("Ye video delete kar dein?"))return;
+  videos=videos.filter(v=>v.id!==id); renderVideos();
+  try{ await deleteDoc(doc(db,"charsi_videos",id)); }catch(e){}
 };
 
+/* ---------- live data ---------- */
 seedIfEmpty().catch(()=>{});
-onSnapshot(doc(db,"charsi_settings","main"),s=>{ if(s.exists()){settings={...DEFAULT_SETTINGS,...s.data()}; fillSettings();} });
-onSnapshot(collection(db,"charsi_menu"),s=>{ menu=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.sort||0)-(b.sort||0)); renderMenu(); });
-onSnapshot(collection(db,"charsi_orders"),s=>{ orders=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)); renderOrders(); });
-setTimeout(()=>{ if(!menu.length){ menu=SEED_MENU.map((m,i)=>({id:"seed"+i,...m})); renderMenu(); } },2500);
-onSnapshot(collection(db,"charsi_videos"),s=>{ videos=s.docs.map(d=>({id:d.id,...d.data()})); renderVideos(); });
+onSnapshot(doc(db,"charsi_settings","main"),s=>{ if(s.exists()){ settings={...settings,...s.data()}; if($("panel").style.display!=="none") fillForms(); } });
+onSnapshot(collection(db,"charsi_menu"),s=>{
+  menu=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.sort||0)-(b.sort||0));
+  renderMenu(); renderOrders();
+});
+onSnapshot(collection(db,"charsi_orders"),s=>{
+  orders=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+  renderOrders();
+});
+onSnapshot(collection(db,"charsi_categories"),s=>{
+  if(!s.empty){ categories=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.sort||0)-(b.sort||0)); renderCats(); fillCatSelect(); }
+});
+onSnapshot(collection(db,"charsi_videos"),s=>{
+  videos=s.docs.map(d=>({id:d.id,...d.data()}));
+  renderVideos();
+});
+setTimeout(()=>{ if(!menu.length){ menu=SEED_MENU.map((m,i)=>({id:"seed"+i,...m})); renderMenu(); renderOrders(); } },2500);
+renderCats(); fillCatSelect(); renderOrders(); renderVideos();
 </script>
 </body>
 </html>

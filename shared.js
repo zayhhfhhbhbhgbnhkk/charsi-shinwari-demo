@@ -29,8 +29,17 @@ export const DEFAULT_SETTINGS = {
   deliveryCharges: 150,
   rating: "4.1",
   reviews: "1,993",
-  adminPin: "1234"
+  adminPin: "1234",
+  address: "Stadium Road Food Street, Satellite Town, Sargodha",
+  mapQuery: "Charsi Shinwari Tikka BBQ Stadium Road Food Street Sargodha",
+  mapLink: "https://www.google.com/maps/search/Charsi+Shinwari+Tikka+BBQ+Sargodha"
 };
+
+export const DEFAULT_CATEGORIES = [
+  {name:"Karahi",img:"",sort:1},{name:"Special",img:"",sort:2},{name:"BBQ",img:"",sort:3},
+  {name:"Rice",img:"",sort:4},{name:"Salad",img:"",sort:5},{name:"Tandoor",img:"",sort:6},
+  {name:"Drinks",img:"",sort:7}
+];
 
 export const SEED_MENU = [
   ["Special Charsi Mutton Tikka","Karahi",4400,2400,"Bakra / Dumba, desi ghee"],

@@ -55,6 +55,11 @@ label{font-size:13px;color:var(--mut)}
 .b-new{background:#14532d;color:#86efac}.b-prep{background:#713f12;color:#fde68a}.b-way{background:#1e3a5f;color:#93c5fd}.b-done{background:#333;color:#ccc}
 .toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:var(--gold);color:#1a1408;padding:12px 20px;border-radius:30px;font-weight:800;display:none;z-index:20}
 video{width:100%;border-radius:16px}
+.sheet{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:30}
+.sheet.on{display:block}
+.sheet .box{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;max-height:92vh;overflow:auto;background:#1a1611;border-top:2px solid var(--gold);border-radius:22px 22px 0 0;padding:18px 16px 26px}
+.sheet h2{color:var(--gold2);font-size:20px;margin-bottom:4px}
+.cat .c img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .vid{margin:10px 16px;background:var(--card);border:1px solid #3a2f1e;border-radius:16px;padding:12px}
 </style>
 </head>
@@ -90,10 +95,18 @@ video{width:100%;border-radius:16px}
 <div id="page-cart" class="page">
   <div class="sec"><h2>Your Cart</h2></div>
   <div id="cartItems"></div>
-  <div class="row"><span>Subtotal</span><b id="subTotal">Rs 0</b></div>
-  <div class="row"><span>Delivery charges</span><b id="delCharges">Rs 0</b></div>
-  <div class="row"><span><b>Total</b></span><b id="grandTotal" style="color:var(--gold2)">Rs 0</b></div>
-  <div class="form">
+  <div id="cartTotals" style="display:none">
+    <div class="row"><span>Subtotal</span><b id="subTotal">Rs 0</b></div>
+    <div class="row"><span>Delivery charges</span><b id="delCharges">Rs 0</b></div>
+    <div class="row"><span><b>Total</b></span><b id="grandTotal" style="color:var(--gold2)">Rs 0</b></div>
+    <div class="form"><button class="btn gold" style="width:100%;padding:16px" onclick="openCheckout()">Confirm Order</button></div>
+  </div>
+</div>
+
+<div class="sheet" id="checkoutSheet">
+  <div class="box">
+    <h2>Order Confirm Karein</h2>
+    <div class="meta" id="checkoutSummary" style="margin-bottom:12px"></div>
     <label>Apna naam</label><input id="cName" placeholder="Naam likhein">
     <label>Mobile number (rider isi par call karega)</label><input id="cPhone" placeholder="03xx xxxxxxx" inputmode="tel">
     <label>Address</label><textarea id="cAddr" rows="2" placeholder="Ghar / mohalla / sheher"></textarea>
@@ -101,7 +114,8 @@ video{width:100%;border-radius:16px}
     <div class="meta" id="locState" style="margin:8px 0"></div>
     <label>Payment</label>
     <select id="cPay"><option>Cash on Delivery</option><option>EasyPaisa</option><option>JazzCash</option></select>
-    <button class="btn gold" style="width:100%;padding:16px" onclick="placeOrder()">Confirm Order</button>
+    <button class="btn gold" style="width:100%;padding:16px" onclick="placeOrder()">Order Bhejein — WhatsApp + Admin Panel</button>
+    <button class="btn ghost" style="width:100%;margin-top:10px" onclick="closeCheckout()">Wapas Cart Par</button>
   </div>
 </div>
 
@@ -118,8 +132,9 @@ video{width:100%;border-radius:16px}
 
 <div id="page-contact" class="page">
   <div class="sec"><h2>Visit Us</h2></div>
-  <div class="map"><iframe loading="lazy" src="https://www.google.com/maps?q=Charsi+Shinwari+Tikka+BBQ+Stadium+Road+Food+Street+Sargodha&output=embed"></iframe></div>
-  <div class="row"><span>★ <b id="rating2">4.1</b> — <span id="reviews2">1,993</span> Google reviews</span><a style="color:var(--gold2);font-weight:800" target="_blank" href="https://www.google.com/maps/search/Charsi+Shinwari+Tikka+BBQ+Sargodha">Get Directions</a></div>
+  <div class="map"><iframe id="mapFrame" loading="lazy" src="https://www.google.com/maps?q=Charsi+Shinwari+Tikka+BBQ+Stadium+Road+Food+Street+Sargodha&output=embed"></iframe></div>
+  <div class="row"><span id="addrText">Stadium Road Food Street, Satellite Town, Sargodha</span></div>
+  <div class="row"><span>★ <b id="rating2">4.1</b> — <span id="reviews2">1,993</span> Google reviews</span><a id="dirBtn" style="color:var(--gold2);font-weight:800" target="_blank" href="https://www.google.com/maps/search/Charsi+Shinwari+Tikka+BBQ+Sargodha">Get Directions</a></div>
   <div class="row"><span>Open Daily</span><b id="hours2"></b></div>
   <div class="form">
     <a class="btn wa" id="waBtn" style="display:block;margin-bottom:10px" target="_blank">WhatsApp Order</a>
@@ -145,10 +160,13 @@ video{width:100%;border-radius:16px}
 </nav>
 
 <script type="module">
-import { db, collection, doc, onSnapshot, addDoc, runTransaction, seedIfEmpty, DEFAULT_SETTINGS, SEED_MENU, rs, serverTimestamp } from "./shared.js";
+import { db, collection, doc, onSnapshot, addDoc, runTransaction, seedIfEmpty, DEFAULT_SETTINGS, DEFAULT_CATEGORIES, SEED_MENU, rs, serverTimestamp } from "./shared.js";
 
 let settings = {...DEFAULT_SETTINGS}, menu = [], cart = JSON.parse(localStorage.getItem("cs-cart")||"{}");
 let activeCat = "All", myLoc = null;
+let categories = JSON.parse(localStorage.getItem("cs-categories")||"null") || DEFAULT_CATEGORIES;
+const demoSettings = JSON.parse(localStorage.getItem("cs-settings")||"null");
+if(demoSettings) settings = {...settings, ...demoSettings};
 const $ = id => document.getElementById(id);
 const toast = m => { const t=$("toast"); t.textContent=m; t.style.display="block"; setTimeout(()=>t.style.display="none",2600); };
 
@@ -166,8 +184,9 @@ function dishCard(d){
     <button class="add" onclick="addToCart('${d.id}')">+</button><div class="price">${price}</div></div>`;
 }
 function renderCats(){
-  const cats = ["All",...new Set(menu.map(m=>m.cat))];
-  const html = cats.map(c=>`<div class="cat ${c===activeCat?'on':''}" onclick="setCat('${c}')"><div class="c">${c[0]}</div><span>${c}</span></div>`).join("");
+  const names = [...new Set([...categories.map(c=>c.name), ...menu.map(m=>m.cat)])];
+  const cats = [{name:"All",img:""}, ...names.map(n=>categories.find(c=>c.name===n)||{name:n,img:""})];
+  const html = cats.map(c=>`<div class="cat ${c.name===activeCat?'on':''}" onclick="setCat('${c.name.replace(/'/g,"\\'")}')"><div class="c">${c.img?`<img src="${c.img}">`:c.name[0]}</div><span>${c.name}</span></div>`).join("");
   $("cats").innerHTML = html; $("cats2").innerHTML = html;
 }
 window.setCat = c => { activeCat=c; renderCats(); renderMenu(); };
@@ -189,11 +208,21 @@ function renderCart(){
   $("cartItems").innerHTML = list.map(({item,qty})=>`<div class="row"><div><b>${item.name}</b><div class="meta">${rs(item.full)}</div></div>
     <div class="qty"><button onclick="chQty('${item.id}',-1)">−</button><b>${qty}</b><button onclick="chQty('${item.id}',1)">+</button></div>
     <b>${rs(item.full*qty)}</b></div>`).join("") || `<p style="padding:16px;color:var(--mut)">Cart khaali hai. Menu se dish add karein.</p>`;
+  $("cartTotals").style.display = list.length ? "block" : "none";
   const sub = list.reduce((a,x)=>a+x.item.full*x.qty,0);
   const del = list.length ? Number(settings.deliveryCharges||0) : 0;
   $("subTotal").textContent = rs(sub); $("delCharges").textContent = rs(del); $("grandTotal").textContent = rs(sub+del);
 }
 
+window.openCheckout = () => {
+  const list = cartList();
+  if(!list.length) return toast("Pehle cart mein dish add karein");
+  const sub=list.reduce((a,x)=>a+x.item.full*x.qty,0), del=Number(settings.deliveryCharges||0);
+  $("checkoutSummary").innerHTML = list.map(x=>`${x.qty} x ${x.item.name} = ${rs(x.item.full*x.qty)}`).join("<br>") +
+    `<br>Delivery: ${rs(del)}<br><b style="color:var(--gold2)">Total: ${rs(sub+del)}</b>`;
+  $("checkoutSheet").classList.add("on");
+};
+window.closeCheckout = () => $("checkoutSheet").classList.remove("on");
 window.getLocation = () => {
   $("locState").textContent = "Location li ja rahi hai...";
   navigator.geolocation.getCurrentPosition(
@@ -209,23 +238,32 @@ window.placeOrder = async () => {
   if(!name||!phone) return toast("Naam aur mobile number lazmi hai");
   const sub=list.reduce((a,x)=>a+x.item.full*x.qty,0), del=Number(settings.deliveryCharges||0), total=sub+del;
   // Order ID: CS-7841 se shuru, har order +1 (real-time counter)
-  let orderNo;
-  const counterRef = doc(db,"charsi_settings","counter");
-  await runTransaction(db, async tx=>{
-    const snap = await tx.get(counterRef);
-    orderNo = snap.exists() ? snap.data().next : 7841;
-    tx.set(counterRef,{next:orderNo+1});
-  });
-  const orderId = "CS-"+orderNo;
   const items = list.map(x=>({name:x.item.name,qty:x.qty,price:x.item.full}));
-  await addDoc(collection(db,"charsi_orders"),{
-    orderId,name,phone,address:addr,location:myLoc,payment:$("cPay").value,
-    items,subtotal:sub,delivery:del,total,status:"new",createdAt:serverTimestamp()
-  });
+  let orderId;
+  try{
+    let orderNo;
+    const counterRef = doc(db,"charsi_settings","counter");
+    await runTransaction(db, async tx=>{
+      const snap = await tx.get(counterRef);
+      orderNo = snap.exists() ? snap.data().next : 7841;
+      tx.set(counterRef,{next:orderNo+1});
+    });
+    orderId = "CS-"+orderNo;
+    await addDoc(collection(db,"charsi_orders"),{
+      orderId,name,phone,address:addr,location:myLoc,payment:$("cPay").value,
+      items,subtotal:sub,delivery:del,total,status:"new",createdAt:serverTimestamp()
+    });
+  }catch(e){
+    // Demo mode (Firebase attach honay tak): order isi phone/browser ke admin panel mein save
+    const local = JSON.parse(localStorage.getItem("cs-orders")||"[]");
+    orderId = "CS-" + (7841 + local.length);
+    local.unshift({id:"local"+Date.now(),orderId,name,phone,address:addr,location:myLoc,payment:$("cPay").value,items,subtotal:sub,delivery:del,total,status:"new",createdAt:{seconds:Math.floor(Date.now()/1000)}});
+    localStorage.setItem("cs-orders",JSON.stringify(local));
+  }
   const lines = items.map(i=>`${i.qty} x ${i.name} = ${rs(i.price*i.qty)}`).join("\n");
   const msg = `Assalam-o-Alaikum! Naya order ${orderId}\n${lines}\nDelivery: ${rs(del)}\nTotal: ${rs(total)}\nNaam: ${name}\nNumber: ${phone}\nAddress: ${addr}` +
     (myLoc?`\nLive Location: https://maps.google.com/?q=${myLoc.lat},${myLoc.lng}`:"") + `\nPayment: ${$("cPay").value}`;
-  cart={}; saveCart();
+  cart={}; saveCart(); closeCheckout(); renderMyOrders();
   toast("Order mil gaya! "+orderId);
   window.open(`https://wa.me/${settings.orderWhatsApp}?text=${encodeURIComponent(msg)}`,"_blank");
   go("profile");
@@ -243,7 +281,9 @@ $("cName").value=prof.name||""; $("cPhone").value=prof.phone||"";
 let allOrders=[];
 function renderMyOrders(){
   const phone=($("pPhone").value||"").replace(/\D/g,"").slice(-10);
-  const mine = phone ? allOrders.filter(o=>(o.phone||"").replace(/\D/g,"").slice(-10)===phone) : [];
+  const localOrders = JSON.parse(localStorage.getItem("cs-orders")||"[]");
+  const combined = [...localOrders, ...allOrders.filter(o=>!localOrders.some(l=>l.orderId===o.orderId))];
+  const mine = phone ? combined.filter(o=>(o.phone||"").replace(/\D/g,"").slice(-10)===phone) : [];
   const label={new:["Order Mil Gaya","b-new"],preparing:["Ban Raha Hai","b-prep"],onway:["Rider Nikal Gaya","b-way"],delivered:["Pohanch Gaya","b-done"],cancelled:["Cancel","b-done"]};
   $("myOrders").innerHTML = mine.map(o=>`<div class="row"><div><b>${o.orderId}</b><div class="meta">${o.items.map(i=>i.qty+" x "+i.name).join(", ")}</div></div>
     <div style="text-align:right"><b>${rs(o.total)}</b><br><span class="badge ${label[o.status]?.[1]||'b-new'}">${label[o.status]?.[0]||o.status}</span></div></div>`).join("")
@@ -262,6 +302,9 @@ function applySettings(){
   $("callBtn2").textContent="Call Now — "+settings.callNumber;
   $("waBtn").href=`https://wa.me/${settings.orderWhatsApp}`;
   $("waBtn").textContent="WhatsApp Order — "+settings.orderWhatsApp.replace(/^92/,"0");
+  $("addrText").textContent = settings.address||"";
+  if(settings.mapQuery) $("mapFrame").src = "https://www.google.com/maps?q="+encodeURIComponent(settings.mapQuery)+"&output=embed";
+  $("dirBtn").href = settings.mapLink || ("https://www.google.com/maps/search/"+encodeURIComponent(settings.mapQuery||""));
   $("fbBtn").href=settings.facebook||"#"; $("igBtn").href=settings.instagram||"#"; $("ttBtn").href=settings.tiktok||"#";
   renderCart();
 }
@@ -275,6 +318,9 @@ onSnapshot(collection(db,"charsi_menu"),s=>{
 onSnapshot(collection(db,"charsi_orders"),s=>{
   allOrders=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
   renderMyOrders();
+});
+onSnapshot(collection(db,"charsi_categories"),s=>{
+  if(!s.empty){ categories=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.sort||0)-(b.sort||0)); renderCats(); }
 });
 onSnapshot(collection(db,"charsi_videos"),s=>{
   const vids=s.docs.map(d=>({id:d.id,...d.data()})).filter(v=>!v.hidden);
