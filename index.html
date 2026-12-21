@@ -90,7 +90,7 @@ video{width:100%;border-radius:16px}
   <div class="row"><span id="familyText">A separate family hall is available. Stadium Road Food Street, Sargodha.</span></div>
   <div class="sec"><h2>BBQ &amp; Sajji</h2></div>
   <div class="grid" id="bbqGrid"></div>
-  <div class="sec"><h2>Chai &amp; Drinks</h2></div>
+  <div class="sec"><h2>Tea &amp; Drinks</h2></div>
   <div class="grid" id="drinkGrid"></div>
   <div class="row" style="margin-bottom:20px"><span>Charsi Shinwari Tikka &amp; BBQ</span><b id="footNo"></b></div>
 </div>
@@ -229,7 +229,7 @@ function renderCart(){
 
 window.openCheckout = () => {
   const list = cartList();
-  if(!list.length) return toast("Please add a dish to your cart first");
+  if(!list.length){ if(waWin)waWin.close(); return toast("Please add a dish to your cart first"); }
   const sub=list.reduce((a,x)=>a+x.item.full*x.qty,0), del=Number(settings.deliveryCharges||0);
   $("checkoutSummary").innerHTML = list.map(x=>`${x.qty} x ${x.item.name} = ${rs(x.item.full*x.qty)}`).join("<br>") +
     `<br>Delivery: ${rs(del)}<br><b style="color:var(--gold2)">Total: ${rs(sub+del)}</b>`;
@@ -245,10 +245,11 @@ window.getLocation = () => {
 };
 
 window.placeOrder = async () => {
+  const waWin = window.open("","_blank");
   const list = cartList();
-  if(!list.length) return toast("Please add a dish to your cart first");
+  if(!list.length){ if(waWin)waWin.close(); return toast("Please add a dish to your cart first"); }
   const name=$("cName").value.trim(), phone=$("cPhone").value.trim(), addr=$("cAddr").value.trim();
-  if(!name||!phone) return toast("Name and mobile number are required");
+  if(!name||!phone){ if(waWin)waWin.close(); return toast("Name and mobile number are required"); }
   const sub=list.reduce((a,x)=>a+x.item.full*x.qty,0), del=Number(settings.deliveryCharges||0), total=sub+del;
   // Order ID: CS-7841 se shuru, har order +1 (real-time counter)
   const items = list.map(x=>({name:x.item.name,qty:x.qty,price:x.item.full}));
@@ -278,7 +279,8 @@ window.placeOrder = async () => {
     (myLoc?`\nLive Location: https://maps.google.com/?q=${myLoc.lat},${myLoc.lng}`:"") + `\nPayment: ${$("cPay").value}`;
   cart={}; saveCart(); closeCheckout(); renderMyOrders();
   toast("Order received! "+orderId);
-  window.open(`https://wa.me/${settings.orderWhatsApp}?text=${encodeURIComponent(msg)}`,"_blank");
+  const waUrl=`https://wa.me/${settings.orderWhatsApp}?text=${encodeURIComponent(msg)}`;
+  if(waWin) waWin.location.href=waUrl; else window.location.href=waUrl;
   go("profile");
 };
 
