@@ -145,7 +145,7 @@ video{width:100%;border-radius:16px}
 </nav>
 
 <script type="module">
-import { db, collection, doc, onSnapshot, addDoc, runTransaction, seedIfEmpty, DEFAULT_SETTINGS, rs, serverTimestamp } from "./shared.js";
+import { db, collection, doc, onSnapshot, addDoc, runTransaction, seedIfEmpty, DEFAULT_SETTINGS, SEED_MENU, rs, serverTimestamp } from "./shared.js";
 
 let settings = {...DEFAULT_SETTINGS}, menu = [], cart = JSON.parse(localStorage.getItem("cs-cart")||"{}");
 let activeCat = "All", myLoc = null;
@@ -283,6 +283,8 @@ onSnapshot(collection(db,"charsi_videos"),s=>{
     || `<p style="padding:16px;color:var(--mut)">Kitchen ki videos jald aa rahi hain.</p>`;
 });
 applySettings();
+// Demo fallback: Firebase attach honay tak menu local seed se dikhao
+setTimeout(()=>{ if(!menu.length){ menu=SEED_MENU.map((m,i)=>({id:"seed"+i,...m})); renderCats(); renderMenu(); renderCart(); } },2500);
 </script>
 </body>
 </html>

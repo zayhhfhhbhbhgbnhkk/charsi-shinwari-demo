@@ -138,7 +138,7 @@ video{width:100%;border-radius:12px}
 <div class="toast" id="toast"></div>
 
 <script type="module">
-import { db, collection, doc, onSnapshot, addDoc, setDoc, updateDoc, deleteDoc, seedIfEmpty, DEFAULT_SETTINGS, rs, serverTimestamp } from "./shared.js";
+import { db, collection, doc, onSnapshot, addDoc, setDoc, updateDoc, deleteDoc, seedIfEmpty, DEFAULT_SETTINGS, SEED_MENU, rs, serverTimestamp } from "./shared.js";
 const $=id=>document.getElementById(id);
 const toast=m=>{const t=$("toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",2600);};
 let settings={...DEFAULT_SETTINGS}, menu=[], orders=[], videos=[], orderFilter="all";
@@ -274,6 +274,7 @@ seedIfEmpty().catch(()=>{});
 onSnapshot(doc(db,"charsi_settings","main"),s=>{ if(s.exists()){settings={...DEFAULT_SETTINGS,...s.data()}; fillSettings();} });
 onSnapshot(collection(db,"charsi_menu"),s=>{ menu=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.sort||0)-(b.sort||0)); renderMenu(); });
 onSnapshot(collection(db,"charsi_orders"),s=>{ orders=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)); renderOrders(); });
+setTimeout(()=>{ if(!menu.length){ menu=SEED_MENU.map((m,i)=>({id:"seed"+i,...m})); renderMenu(); } },2500);
 onSnapshot(collection(db,"charsi_videos"),s=>{ videos=s.docs.map(d=>({id:d.id,...d.data()})); renderVideos(); });
 </script>
 </body>
