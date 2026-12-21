@@ -125,7 +125,10 @@ video{width:100%;border-radius:14px}
       <label style="display:block;margin-top:12px">Nayi banner photo (gallery se)</label>
       <input type="file" id="bannerFile" accept="image/*">
       <label>Banner par likha text</label><input id="setBannerText">
-      <button class="btn gold" style="width:100%;padding:15px" onclick="saveBanner()">Banner Save Karein</button>
+      <label>Upar wali patti ka text (announcement)</label><input id="setAnnounce" placeholder="Free Home Delivery — Separate Family Hall">
+      <label>Deals section ka title</label><input id="setDealTitle" placeholder="Family Deals">
+      <label>Family Hall section ka text</label><textarea id="setFamilyText" rows="2"></textarea>
+      <button class="btn gold" style="width:100%;padding:15px" onclick="saveBanner()">Banner + Home Sections Save Karein</button>
     </div>
   </div>
 
@@ -370,6 +373,9 @@ function renderCats(){
 function fillForms(){
   $("bannerPreview").src=settings.bannerImg||"banner.webp";
   $("setBannerText").value=settings.bannerText||"";
+  $("setAnnounce").value=settings.announce||"Free Home Delivery — Separate Family Hall";
+  $("setDealTitle").value=settings.dealTitle||"Family Deals";
+  $("setFamilyText").value=settings.familyText||"Family ke liye alag hall mojood hai. Stadium Road Food Street, Sargodha.";
   $("setOrderWA").value=settings.orderWhatsApp||""; $("setCall").value=settings.callNumber||"";
   $("setDeliveryNo").value=settings.deliveryNumber||"";
   $("setFB").value=settings.facebook||""; $("setIG").value=settings.instagram||""; $("setTT").value=settings.tiktok||"";
@@ -379,7 +385,7 @@ function fillForms(){
 }
 window.saveBanner=async()=>{
   const img=await fileToDataURL($("bannerFile").files[0],1200);
-  const patch={bannerText:$("setBannerText").value.trim()};
+  const patch={bannerText:$("setBannerText").value.trim(),announce:$("setAnnounce").value.trim(),dealTitle:$("setDealTitle").value.trim(),familyText:$("setFamilyText").value.trim()};
   if(img){ patch.bannerImg=img; $("bannerPreview").src=img; }
   await saveSettingsPatch(patch);
 };

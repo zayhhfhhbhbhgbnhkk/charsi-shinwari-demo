@@ -79,10 +79,20 @@ video{width:100%;border-radius:16px}
       </div>
     </div>
   </div>
+  <div class="row" style="margin-top:14px"><span id="announce">Free Home Delivery — Separate Family Hall</span><b id="announceNo"></b></div>
   <div class="sec"><h2>Categories</h2></div>
   <div class="cats" id="cats"></div>
   <div class="sec"><h2>Most Popular</h2></div>
   <div class="grid" id="popular"></div>
+  <div class="sec"><h2 id="dealTitle">Family Deals</h2></div>
+  <div class="grid" id="deals"></div>
+  <div class="sec"><h2>Separate Family Hall</h2></div>
+  <div class="row"><span id="familyText">Family ke liye alag hall mojood hai. Stadium Road Food Street, Sargodha.</span></div>
+  <div class="sec"><h2>BBQ &amp; Sajji</h2></div>
+  <div class="grid" id="bbqGrid"></div>
+  <div class="sec"><h2>Chai &amp; Drinks</h2></div>
+  <div class="grid" id="drinkGrid"></div>
+  <div class="row" style="margin-bottom:20px"><span>Charsi Shinwari Tikka &amp; BBQ</span><b id="footNo"></b></div>
 </div>
 
 <div id="page-menu" class="page">
@@ -195,6 +205,9 @@ function renderMenu(){
   const list = menu.filter(m=>m.active && (activeCat==="All"||m.cat===activeCat) && m.name.toLowerCase().includes(q));
   $("menuGrid").innerHTML = list.map(dishCard).join("") || `<p style="padding:16px;color:var(--mut)">Koi dish nahi mili</p>`;
   $("popular").innerHTML = menu.filter(m=>m.active).slice(0,6).map(dishCard).join("");
+  $("deals").innerHTML = menu.filter(m=>m.active && /platter|sajji/i.test(m.name)).slice(0,4).map(dishCard).join("");
+  $("bbqGrid").innerHTML = menu.filter(m=>m.active && m.cat==="BBQ").slice(0,4).map(dishCard).join("");
+  $("drinkGrid").innerHTML = menu.filter(m=>m.active && m.cat==="Drinks").slice(0,4).map(dishCard).join("");
 }
 $("search").addEventListener("input",renderMenu);
 
@@ -302,6 +315,11 @@ function applySettings(){
   $("callBtn2").textContent="Call Now — "+settings.callNumber;
   $("waBtn").href=`https://wa.me/${settings.orderWhatsApp}`;
   $("waBtn").textContent="WhatsApp Order — "+settings.orderWhatsApp.replace(/^92/,"0");
+  $("announce").textContent = settings.announce || "Free Home Delivery — Separate Family Hall";
+  $("announceNo").textContent = settings.deliveryNumber||"";
+  $("dealTitle").textContent = settings.dealTitle || "Family Deals";
+  $("familyText").textContent = settings.familyText || "Family ke liye alag hall mojood hai. Stadium Road Food Street, Sargodha.";
+  $("footNo").textContent = settings.callNumber||"";
   $("addrText").textContent = settings.address||"";
   if(settings.mapQuery) $("mapFrame").src = "https://www.google.com/maps?q="+encodeURIComponent(settings.mapQuery)+"&output=embed";
   $("dirBtn").href = settings.mapLink || ("https://www.google.com/maps/search/"+encodeURIComponent(settings.mapQuery||""));
