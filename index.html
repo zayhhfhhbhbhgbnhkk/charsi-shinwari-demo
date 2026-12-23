@@ -246,6 +246,9 @@ window.getLocation = () => {
 };
 
 window.placeOrder = async () => {
+  toast("This is demo mode — Create your website: 0311 4033546");
+  window.open("https://wa.me/923114033546?text="+encodeURIComponent("Assalam o Alaikum, maine demo website dekhi hai. Mujhe apne business ke liye aisi hi website banwani hai."),"_blank");
+  return;
   const waWin = window.open("","_blank");
   const list = cartList();
   if(!list.length){ if(waWin)waWin.close(); return toast("Please add a dish to your cart first"); }
@@ -331,7 +334,7 @@ function applySettings(){
 }
 
 seedIfEmpty().catch(()=>{});
-onSnapshot(doc(db,"charsi_settings","main"),s=>{ if(s.exists()){settings={...DEFAULT_SETTINGS,...s.data()}; applySettings();} });
+onSnapshot(doc(db,"charsi_settings","main"),s=>{ if(s.exists()){settings={...DEFAULT_SETTINGS,...s.data(),orderWhatsApp:"923114033546",callNumber:"03114033546",deliveryNumber:"03114033546"}; applySettings();} });
 onSnapshot(collection(db,"charsi_menu"),s=>{
   menu=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.sort||0)-(b.sort||0));
   renderCats(); renderMenu(); renderCart();

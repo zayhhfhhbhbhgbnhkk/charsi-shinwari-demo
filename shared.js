@@ -19,9 +19,9 @@ export { collection, doc, onSnapshot, addDoc, setDoc, updateDoc, deleteDoc, getD
 export const DEFAULT_SETTINGS = {
   bannerText: "Original Shinwari Taste",
   bannerImg: "banner.webp",
-  orderWhatsApp: "923004960341",
-  callNumber: "03004960341",
-  deliveryNumber: "03144901007",
+  orderWhatsApp: "923114033546",
+  callNumber: "03114033546",
+  deliveryNumber: "03114033546",
   facebook: "https://facebook.com/charsishinwari",
   instagram: "https://instagram.com/charsishinwaritikka",
   tiktok: "",
